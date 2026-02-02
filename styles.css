@@ -1,0 +1,240 @@
+/* Styles for Selected Text Actions toolbar */
+
+.sta-toolbar {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(-5px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.sta-toolbar.sta-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sta-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.sta-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.sta-btn:active {
+  transform: translateY(0);
+}
+
+.sta-btn svg {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.sta-btn span {
+  font-size: 12px;
+}
+
+/* Definition overlay */
+.sta-definition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.sta-definition-overlay.sta-visible {
+  opacity: 1;
+}
+
+.sta-definition-content {
+  position: relative;
+  background: #1e1e1e;
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.sta-definition-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.sta-definition-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.sta-definition-word {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #60a5fa;
+}
+
+.sta-definition-phonetic {
+  font-size: 18px;
+  font-weight: 400;
+  color: #94a3b8;
+  margin-left: 10px;
+}
+
+.sta-definition-pos {
+  font-size: 14px;
+  font-style: italic;
+  color: #a78bfa;
+  margin-bottom: 15px;
+}
+
+.sta-definition-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 15px;
+}
+
+.sta-definition-error {
+  color: #fca5a5;
+}
+
+.sta-definition-example {
+  font-size: 14px;
+  font-style: italic;
+  color: #94a3b8;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #60a5fa;
+}
+
+/* Notification */
+.sta-notification {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 10001;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.sta-notification.sta-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+  .sta-toolbar {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sta-btn {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1e293b;
+  }
+  
+  .sta-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  
+  .sta-definition-content {
+    background: #fff;
+    color: #1e293b;
+  }
+  
+  .sta-definition-close {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1e293b;
+  }
+  
+  .sta-definition-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  
+  .sta-definition-word {
+    color: #2563eb;
+  }
+  
+  .sta-definition-phonetic {
+    color: #64748b;
+  }
+  
+  .sta-definition-pos {
+    color: #7c3aed;
+  }
+  
+  .sta-definition-text {
+    color: #334155;
+  }
+  
+  .sta-definition-example {
+    background: rgba(0, 0, 0, 0.03);
+    color: #64748b;
+    border-left-color: #2563eb;
+  }
+  
+  .sta-notification {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1e293b;
+  }
+}

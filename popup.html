@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Text Actions</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="popup-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h10"/>
+          <circle cx="18" cy="17" r="3"/>
+        </svg>
+      </div>
+      <div class="popup-title">
+        <h1>Selected Text Actions</h1>
+        <p class="popup-version">v1.0.0</p>
+      </div>
+    </header>
+    
+    <div class="popup-content">
+      <div class="toggle-section">
+        <div class="toggle-info">
+          <h2>Enable Extension</h2>
+          <p>Show toolbar when selecting text</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="features">
+        <h3>Features</h3>
+        <ul>
+          <li>🔍 Search on Google & Reddit</li>
+          <li>📋 Copy as Markdown or clean text</li>
+          <li>📖 Define words instantly</li>
+          <li>⚡ Right-click context menu</li>
+        </ul>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="usage">
+        <h3>How to Use</h3>
+        <p>Select any text on a webpage to see the floating toolbar. Click ESC or outside to dismiss.</p>
+      </div>
+    </div>
+    
+    <footer class="popup-footer">
+      <p>Made with ❤️ for productivity</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
